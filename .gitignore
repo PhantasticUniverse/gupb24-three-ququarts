@@ -1,0 +1,18 @@
+# Build & cache artifacts
+lean/.lake/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+dist/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/page_*.png

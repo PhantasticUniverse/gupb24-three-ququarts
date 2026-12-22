@@ -1,0 +1,143 @@
+{
+  "system": "C^4 x C^4 x C^4",
+  "local_dimension": 4,
+  "parties": 3,
+  "hilbert_dimension": 64,
+  "gupb_cardinality": 24,
+  "theoretical_lower_bound": 24,
+  "previous_best_cardinality": 51,
+  "complement_ges_dimension": 40,
+  "higher_dim_padding_offset": 40,
+  "previous_higher_dim_padding_offset": 13,
+  "coordinate_min": -6,
+  "coordinate_max": 6,
+  "max_abs_entry": 6,
+  "distinct_projective_lines": {
+    "A": 24,
+    "B": 24,
+    "C": 24
+  },
+  "pairwise_pairs": 276,
+  "orthogonality_overlaps": 0,
+  "local_orthogonality_graphs": {
+    "A": {
+      "edges": 92,
+      "connected": true,
+      "degree_distribution": {
+        "7": 8,
+        "8": 16
+      }
+    },
+    "B": {
+      "edges": 92,
+      "connected": true,
+      "degree_distribution": {
+        "7": 8,
+        "8": 16
+      }
+    },
+    "C": {
+      "edges": 92,
+      "connected": true,
+      "degree_distribution": {
+        "7": 8,
+        "8": 16
+      }
+    }
+  },
+  "bipartitions": {
+    "A|BC": {
+      "span4_witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "total_triples": 2024,
+      "coplanar_triples": 80,
+      "non_coplanar_triples": 1944,
+      "maximal_hyperplanes": 770,
+      "max_hyperplane_size": 8,
+      "hyperplane_size_distribution": {
+        "3": 696,
+        "4": 18,
+        "7": 40,
+        "8": 16
+      },
+      "bareiss_covering_certificates": 375,
+      "all_size8_complements_invertible_mod_23": true,
+      "strong_nonlocality_pair_count": 368,
+      "strong_nonlocality_exact_rank_mod_1000003": 255,
+      "strong_nonlocality_exact_rank_mod_1000033": 255
+    },
+    "B|CA": {
+      "span4_witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "total_triples": 2024,
+      "coplanar_triples": 80,
+      "non_coplanar_triples": 1944,
+      "maximal_hyperplanes": 824,
+      "max_hyperplane_size": 8,
+      "hyperplane_size_distribution": {
+        "3": 768,
+        "7": 40,
+        "8": 16
+      },
+      "bareiss_covering_certificates": 397,
+      "all_size8_complements_invertible_mod_23": true,
+      "strong_nonlocality_pair_count": 368,
+      "strong_nonlocality_exact_rank_mod_1000003": 255,
+      "strong_nonlocality_exact_rank_mod_1000033": 255
+    },
+    "C|AB": {
+      "span4_witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "total_triples": 2024,
+      "coplanar_triples": 80,
+      "non_coplanar_triples": 1944,
+      "maximal_hyperplanes": 806,
+      "max_hyperplane_size": 8,
+      "hyperplane_size_distribution": {
+        "3": 744,
+        "4": 6,
+        "7": 40,
+        "8": 16
+      },
+      "bareiss_covering_certificates": 394,
+      "all_size8_complements_invertible_mod_23": true,
+      "strong_nonlocality_pair_count": 368,
+      "strong_nonlocality_exact_rank_mod_1000003": 255,
+      "strong_nonlocality_exact_rank_mod_1000033": 255
+    }
+  },
+  "ppt_bound_entangled_state": {
+    "dimension": 40,
+    "exact_trace": "1",
+    "exact_idempotent_projector": true,
+    "invariant_under_TA": true,
+    "invariant_under_TB": true,
+    "invariant_under_TC": true
+  },
+  "lean4_certification": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "modulus_p": 23,
+    "cross_check_modulus_q": 65537,
+    "certs_A_BC": 82,
+    "certs_B_CA": 83,
+    "certs_C_AB": 83,
+    "total_mod23_certs": 248,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
