@@ -1,7 +1,6 @@
 """Exact algebraic, structural, and policy test suite for the 24-state three-ququart GUPB."""
 from __future__ import annotations
 
-from fractions import Fraction
 import json
 from pathlib import Path
 import sys
@@ -34,7 +33,10 @@ def test_exact_gupb24_and_metrics_parity() -> None:
     assert metrics["gupb_cardinality"] == 24
     assert metrics["theoretical_lower_bound"] == 24
     assert metrics["complement_ges_dimension"] == 40
+    assert metrics["max_abs_local_entry"] == 6
+    assert metrics["max_abs_tensor_entry"] == 144
     assert metrics["orthogonality_overlaps"] == 0
+    assert metrics["comparison_orientation_candidate_ortho_counts"] == {"count": 16, "all_equal_to": 22}
     for party in ("A", "B", "C"):
         g = metrics["local_orthogonality_graphs"][party]
         assert g["edges"] == 92
@@ -44,12 +46,20 @@ def test_exact_gupb24_and_metrics_parity() -> None:
 
 def test_bipartition_hyperplanes_and_strong_nonlocality() -> None:
     metrics = json.loads((REPO_ROOT / "data" / "summary_metrics.json").read_text(encoding="utf-8"))
-    expected_hyps = {"A|BC": 770, "B|CA": 824, "C|AB": 806}
-    for cut, n_hyps in expected_hyps.items():
+    expected = {
+        "A|BC": (770, [0, 1, 3, 4], "21386556205177280", 1),
+        "B|CA": (824, [1, 2, 3, 5], "-3107428734464559", 54),
+        "C|AB": (806, [0, 2, 4, 5], "-131142454599673904", 23),
+    }
+    for cut, (n_hyps, residues, det_str, det_mod101) in expected.items():
         cm = metrics["bipartitions"][cut]
         assert cm["maximal_hyperplanes"] == n_hyps
         assert cm["max_hyperplane_size"] == 8
         assert cm["all_size8_complements_invertible_mod_23"] is True
+        assert cm["degree8_residues_mod_6"] == residues
+        assert cm["degree8_basis_det"] == det_str
+        assert cm["degree8_basis_det_mod_101"] == det_mod101
+        assert cm["degree8_overlap_graph_connected"] is True
         assert cm["strong_nonlocality_pair_count"] == 368
         assert cm["strong_nonlocality_exact_rank_mod_1000003"] == 255
         assert cm["strong_nonlocality_exact_rank_mod_1000033"] == 255
@@ -58,7 +68,8 @@ def test_bipartition_hyperplanes_and_strong_nonlocality() -> None:
 def test_real_ppt_bound_entangled_projector() -> None:
     metrics = json.loads((REPO_ROOT / "data" / "summary_metrics.json").read_text(encoding="utf-8"))
     ppt = metrics["ppt_bound_entangled_state"]
-    assert ppt["dimension"] == 40
+    assert ppt["rank"] == 40
+    assert ppt["ambient_dimension"] == 64
     assert ppt["exact_trace"] == "1"
     assert ppt["exact_idempotent_projector"] is True
     assert ppt["invariant_under_TA"] is True
@@ -66,16 +77,17 @@ def test_real_ppt_bound_entangled_projector() -> None:
     assert ppt["invariant_under_TC"] is True
 
 
-def test_higher_dimensional_tripartite_padding_dimensions() -> None:
-    # For any 4 <= dA <= dB <= dC, embedding the 24-state (C^4)^3 GUPB into U = C^4 x C^4 x C^4
-    # and adjoining all dA*dB*dC - 64 computational basis states outside U produces an orthogonal
-    # product basis of size dA*dB*dC - 40 whose orthogonal complement is the embedded 40D GES.
-    for dA, dB, dC in ((4, 4, 4), (4, 4, 5), (4, 5, 6), (5, 5, 5), (6, 7, 8)):
-        shell = dA * dB * dC - 64
-        gupb_size = 24 + shell
-        assert gupb_size == dA * dB * dC - 40
-        assert dA * dB * dC - gupb_size == 40
-        assert gupb_size == (dA * dB * dC - 13) - 27
+def test_higher_dimensional_tripartite_bounds() -> None:
+    # Recursive tensor-product + shell construction F(d) = 24 F(floor(d/4)) + d^3 - (4 floor(d/4))^3
+    expected_recursive = {4: 24, 8: 192, 16: 576, 33: 7777, 64: 13824}
+    for d, val in expected_recursive.items():
+        assert verify_gupb24.recursive_gupb_bound(d) == val
+    # Block-tiled unequal dimensions: dA*dB*dC - 40 * prod(floor(dX/4))
+    for dA, dB, dC in ((4, 4, 4), (4, 4, 5), (4, 8, 12), (8, 8, 8)):
+        tiled = dA * dB * dC - 40 * (dA // 4) * (dB // 4) * (dC // 4)
+        assert tiled <= dA * dB * dC - 40
+    metrics = json.loads((REPO_ROOT / "data" / "summary_metrics.json").read_text(encoding="utf-8"))
+    assert {row["d"]: row["recursive_F_d"] for row in metrics["higher_dimensional_bounds"]} == expected_recursive
 
 
 def test_lean_generator_and_single_file_byte_parity() -> None:

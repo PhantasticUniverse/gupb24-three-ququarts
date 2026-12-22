@@ -1,25 +1,25 @@
 # Minimum-Cardinality Three-Ququart Genuinely Unextendible Product Basis ($G_{\min}(4, 3) = 24$)
 
-This repository accompanies the manuscript *"A Minimum-Cardinality Three-Ququart Genuinely Unextendible Product Basis"* (Xavier Butler, December 2026), resolving the open question of Demianowicz (*Quantum Inf. Process.* **25**, 67 (2026), §IV.B.2) by constructing an explicit **24-state genuinely unextendible product basis (GUPB)** in $(\mathbb{Z}^4)^{\otimes 3} \subset (\mathbb{C}^4)^{\otimes 3}$ with every coordinate in $\{-6,\dots,6\}$ and certifying it inside the pure Lean 4 kernel.
+This repository accompanies the manuscript *"A Minimum-Cardinality Three-Ququart Genuinely Unextendible Product Basis"* (Xavier Butler, v1.1, December 2026), resolving the three-ququart case left open in Demianowicz (*Quantum Inf. Process.* **25**, 67 (2026), §IV.B.2) by constructing an explicit **24-state genuinely unextendible product basis (GUPB)** in $(\mathbb{Z}^4)^{\otimes 3} \subset (\mathbb{C}^4)^{\otimes 3}$ whose local factors have integer coordinates in $\{-6,\dots,6\}$ (and whose 64-component integer tensor products have maximum absolute entry $144$).
 
-## Headline Results
+## Headline Results & Verification Scope
 
-1. **Exact Minimum Cardinality:** Proves $G_{\min}(4, 3) = 24$, attaining the Demianowicz (2022) / Shi et al. (2023) lower bound $\lceil(3 \cdot 4^2 - 1)/2\rceil = 24$ and improving the best previous construction ($4^3 - 13 = 51$, Shi et al. 2026) by 27 states.
-2. **Pure-Kernel Lean 4 Proof (`lean/`):** Proves `OMA.Physics.three_ququart_genuinely_unextendible_product_basis.main` in Lean `v4.33.1` + Mathlib with **zero `sorry`**, **zero `native_decide`**, strictly standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and full `leanchecker` pass via 248 mod-23 right-inverse certificates and 2,024-triple covers per bipartition.
+1. **Exact Minimum Cardinality ($G_{\min}(4, 3) = 24$):** Attains the rounded lower bound $\lceil(3 \cdot 4^2 - 1)/2\rceil = 24$ of Demianowicz (2022) and Shi et al. (2023), improving by 27 states over the 51-state three-ququart construction from Shi et al. (2026), Eq. (4).
+2. **Scope of Lean 4 Formalization (`lean/`):** Lean 4 (`v4.33.1` with Mathlib) proves the existential theorem `OMA.Physics.three_ququart_genuinely_unextendible_product_basis.main`, verifying that the displayed 24-state family consists of 24 nonzero, pairwise orthogonal product vectors in $(\mathbb{C}^4)^{\otimes 3}$ admitting no complex biproduct extension across $A\mid BC$, $B\mid CA$, or $C\mid AB$ (with **zero `sorry`**, **zero `native_decide`**, strictly standard axioms `propext`, `Classical.choice`, `Quot.sound`, and a full kernel replay via `leanchecker`). Minimality (the degree bound) and the three applications below are proved separately in the manuscript and checked in exact Python/SymPy arithmetic.
 3. **Three Quantum Information Corollaries:**
-   - **40D Real PPT Bound-Entangled State:** $\rho = \frac{1}{40}(I_{64} - \sum_{i=0}^{23} |\hat{\psi}_i\rangle\langle\hat{\psi}_i|)$ satisfies $\rho^{T_A} = \rho^{T_B} = \rho^{T_C} = \rho \succeq 0$ over $\mathbb{Q}$ and is genuinely entangled across every bipartition.
-   - **Strong Quantum Nonlocality Without Entanglement:** Exact finite-field Gaussian elimination ($\mathbb{F}_{1000003}$ and $\mathbb{F}_{1000033}$) proves $\dim L_{BC} = \dim L_{AC} = \dim L_{AB} = 255 = 16^2 - 1$.
-   - **Higher Tripartite Dimensions:** Shell padding yields explicit real-entry GUPBs of cardinality $d_A d_B d_C - 40$ (40D complementary GES) for all $4 \le d_A \le d_B \le d_C$.
+   - **Rank-40 Real PPT Bound-Entangled State:** $\rho = \frac{1}{40}(I_{64} - \sum_{i=0}^{23} |\hat{\psi}_i\rangle\langle\hat{\psi}_i|)$ on $(\mathbb{C}^4)^{\otimes 3}$ satisfies $\rho^{T_A} = \rho^{T_B} = \rho^{T_C} = \rho \succeq 0$ over $\mathbb{Q}$ and has range equal to a 40-dimensional genuinely entangled subspace.
+   - **Strong Quantum Nonlocality Without Entanglement:** Established both via a short structural proof on the 16 degree-8 vertices per cut (exact basis determinants modulo 101 equal $1, 54, 23$ with connected nonzero-overlap graphs) and via independent finite-field elimination proving $\dim L_{BC} = \dim L_{AC} = \dim L_{AB} = 255 = 16^2 - 1$.
+   - **Subcubic Higher-Dimensional Upper Bounds:** Tensor-product closure (DiVincenzo et al. 2003, Theorem 8) yields $G_{\min}(4^r, 3) \le 24^r$ and recursive shell padding yields $G_{\min}(d, 3) = O(d^{\log_4 24}) = O(d^{2.292482\dots})$ for arbitrary equal local dimensions (e.g., $7{,}777$ at $d = 33$, $13{,}824$ at $d = 64$), alongside block-tiled unequal-dimension bounds $d_A d_B d_C - 40 \prod_{X} \lfloor d_X / 4 \rfloor$.
 
 ## Repository Layout
 
-- `data/gupb24_witness.json` — Canonical single-source 24-vector exact integer witness (`max |entry| = 6`).
-- `data/summary_metrics.json` — Canonical deterministic metrics generated from `scripts/verify_gupb24.py`.
+- `data/gupb24_witness.json` — Canonical single-source 24-vector exact integer witness (`max |local entry| = 6`).
+- `data/summary_metrics.json` — Canonical deterministic metrics generated by `scripts/verify_gupb24.py`.
 - `lean/` — Modular 19-file Lean 4.33.1 formal proof (`Gupb24.lean` + `Gupb24/*.lean`).
 - `lts/three-ququart-genuinely-unextendible-product-basis.lean` — Single-file (< 500 KB) Lean 4 proof export.
-- `scripts/verify_gupb24.py` — Zero-floating-point algebraic verifier (Bareiss, optional SymPy, exact finite-field nonlocality rank 255, exact rational PPT check, `--check` drift mode).
+- `scripts/verify_gupb24.py` — Zero-floating-point algebraic verifier (Bareiss, optional SymPy, degree-8 basis certificates, exact finite-field nonlocality rank 255, exact rational PPT check, recursive bounds, `--check` drift mode).
 - `scripts/generate_lean_certs.py` — Deterministic generator and `--check` parity verifier for the Lean 4 witness/certificate modules.
-- `scripts/audit_lean_policy.py` — Forbidden-token, statement-parity, isolated axiom, and `leanchecker` auditor.
+- `scripts/audit_lean_policy.py` — Forbidden-token, statement-parity, isolated axiom, and `leanchecker` kernel-replay auditor.
 - `scripts/build_single_file_lts.py` — Deterministic single-file bundler and `--check` drift verifier.
 - `scripts/mutation_audit.py` — Fault-injection regression script testing witness and policy invariants.
 - `scripts/build_release_zip.py` — Closed-manifest deterministic archive and `CHECKSUMS.sha256` builder/verifier.
@@ -44,7 +44,7 @@ PYTHONDONTWRITEBYTECODE=1 pytest -q tests/test_gupb24.py
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/mutation_audit.py
 ```
 
-### 2. Lean 4 Build & Independent Kernel Check
+### 2. Lean 4 Build & Kernel Replay
 
 Requires `elan` with toolchain `leanprover/lean4:v4.33.1`:
 
@@ -54,6 +54,13 @@ lake exe cache get
 lake build
 cd ..
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_lean_policy.py --kernel
+```
+
+On memory-constrained machines, replay the kernel check with a single worker:
+
+```bash
+cd lean
+LEAN_NUM_THREADS=1 lake env leanchecker -v Gupb24
 ```
 
 To verify the single-file export directly inside the same Lean environment:
@@ -74,4 +81,4 @@ cd paper && pdflatex -interaction=nonstopmode -halt-on-error gupb24_three_ququar
 
 ## AI-Assistance Disclosure & License
 
-Computational exploration, algebraic construction, and Lean 4 formalization were carried out with AI assistance under human direction; every mathematical claim is backed by exact integer arithmetic and machine-checked inside the Lean 4 kernel. Released under the MIT License (`LICENSE`); third-party attributions and font licenses are recorded in `NOTICE.md`.
+Computational exploration, algebraic construction, and Lean 4 formalization were carried out with AI assistance under human direction; every mathematical claim is backed by exact integer arithmetic, and existence of the 24-state complex GUPB is machine-checked inside Lean 4. Released under the MIT License (`LICENSE`); third-party attributions and font licenses are recorded in `NOTICE.md`.

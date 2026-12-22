@@ -16,7 +16,7 @@ This project is released under the MIT License (`LICENSE`). The following third-
 
 Every font embedded in `paper/gupb24_three_ququarts.pdf` is a Type 1 outline font (zero Type 3 bitmap fonts), verified with `pdffonts`:
 
-- **Latin Modern (`LMRoman6/7/8/9/10/12`, `LMMathItalic6/7/8/9/10`, `LMMathSymbols7/8/9/10`, `LMMathExtension10`, `LMMono9/10`):** GUST Font License v1.0 (LPPL 1.3c or later), Polish TeX Users Group (GUST).
+- **Latin Modern (`LMRoman5/6/7/8/9/10/12`, `LMMathItalic6/7/8/9/10`, `LMMathSymbols6/7/8/9/10`, `LMMathExtension10`, `LMMono9/10`):** GUST Font License v1.0 (LPPL 1.3c or later), Polish TeX Users Group (GUST).
 - **AMSFonts Blackboard Bold (`MSBM10`):** SIL Open Font License, Version 1.1 (`OFL.txt`, Copyright 1997, 2009 American Mathematical Society); `amsfonts` LaTeX package macros under LPPL 1.3c or later.
 
 ## 3. Primary Scientific Literature Cited
@@ -27,7 +27,7 @@ All references in `paper/gupb24_three_ququarts.tex` were verified against primar
 2. M. Demianowicz and R. Augusiak, *From unextendible product bases to genuinely entangled subspaces*, Phys. Rev. A **98**, 012313 (2018), doi:10.1103/PhysRevA.98.012313, arXiv:1712.08916.
 3. M. Demianowicz, *Negative result about the construction of genuinely entangled subspaces from unextendible product bases*, Phys. Rev. A **106**, 012442 (2022), doi:10.1103/PhysRevA.106.012442.
 4. M. Demianowicz, *Progress in the study of the (non)existence of genuinely unextendible product bases*, Quantum Inf. Process. **25**, 67 (2026), doi:10.1007/s11128-026-05072-w, arXiv:2509.26135.
-5. D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin, and B. M. Terhal, *Unextendible product bases, uncompletable product bases and bound entanglement*, Commun. Math. Phys. **238**, 379–410 (2003).
+5. D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin, and B. M. Terhal, *Unextendible product bases, uncompletable product bases and bound entanglement*, Commun. Math. Phys. **238**, 379–410 (2003), doi:10.1007/s00220-003-0877-6, arXiv:quant-ph/9908070.
 6. S. Halder, M. Banik, S. Agrawal, and S. Bandyopadhyay, *Strong Quantum Nonlocality without Entanglement*, Phys. Rev. Lett. **122**, 040403 (2019), doi:10.1103/PhysRevLett.122.040403, arXiv:1808.00318.
 7. M.-S. Li, *Genuinely Unextendible Product Bases from Maximum Distance Separable Codes*, arXiv:2608.09504 (2026).
 8. M.-S. Li and Y.-L. Wang, *Bounds on the smallest sets of quantum states with special quantum nonlocality*, Quantum **7**, 1101 (2023).

@@ -9,9 +9,10 @@
   "complement_ges_dimension": 40,
   "higher_dim_padding_offset": 40,
   "previous_higher_dim_padding_offset": 13,
-  "coordinate_min": -6,
-  "coordinate_max": 6,
-  "max_abs_entry": 6,
+  "local_coordinate_min": -6,
+  "local_coordinate_max": 6,
+  "max_abs_local_entry": 6,
+  "max_abs_tensor_entry": 144,
   "distinct_projective_lines": {
     "A": 24,
     "B": 24,
@@ -19,6 +20,10 @@
   },
   "pairwise_pairs": 276,
   "orthogonality_overlaps": 0,
+  "comparison_orientation_candidate_ortho_counts": {
+    "count": 16,
+    "all_equal_to": 22
+  },
   "local_orthogonality_graphs": {
     "A": {
       "edges": 92,
@@ -54,8 +59,8 @@
         4
       ],
       "total_triples": 2024,
-      "coplanar_triples": 80,
-      "non_coplanar_triples": 1944,
+      "dependent_triples": 80,
+      "independent_triples": 1944,
       "maximal_hyperplanes": 770,
       "max_hyperplane_size": 8,
       "hyperplane_size_distribution": {
@@ -66,6 +71,15 @@
       },
       "bareiss_covering_certificates": 375,
       "all_size8_complements_invertible_mod_23": true,
+      "degree8_residues_mod_6": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "degree8_basis_det": "21386556205177280",
+      "degree8_basis_det_mod_101": 1,
+      "degree8_overlap_graph_connected": true,
       "strong_nonlocality_pair_count": 368,
       "strong_nonlocality_exact_rank_mod_1000003": 255,
       "strong_nonlocality_exact_rank_mod_1000033": 255
@@ -78,8 +92,8 @@
         4
       ],
       "total_triples": 2024,
-      "coplanar_triples": 80,
-      "non_coplanar_triples": 1944,
+      "dependent_triples": 80,
+      "independent_triples": 1944,
       "maximal_hyperplanes": 824,
       "max_hyperplane_size": 8,
       "hyperplane_size_distribution": {
@@ -89,6 +103,15 @@
       },
       "bareiss_covering_certificates": 397,
       "all_size8_complements_invertible_mod_23": true,
+      "degree8_residues_mod_6": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "degree8_basis_det": "-3107428734464559",
+      "degree8_basis_det_mod_101": 54,
+      "degree8_overlap_graph_connected": true,
       "strong_nonlocality_pair_count": 368,
       "strong_nonlocality_exact_rank_mod_1000003": 255,
       "strong_nonlocality_exact_rank_mod_1000033": 255
@@ -101,8 +124,8 @@
         4
       ],
       "total_triples": 2024,
-      "coplanar_triples": 80,
-      "non_coplanar_triples": 1944,
+      "dependent_triples": 80,
+      "independent_triples": 1944,
       "maximal_hyperplanes": 806,
       "max_hyperplane_size": 8,
       "hyperplane_size_distribution": {
@@ -113,20 +136,62 @@
       },
       "bareiss_covering_certificates": 394,
       "all_size8_complements_invertible_mod_23": true,
+      "degree8_residues_mod_6": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "degree8_basis_det": "-131142454599673904",
+      "degree8_basis_det_mod_101": 23,
+      "degree8_overlap_graph_connected": true,
       "strong_nonlocality_pair_count": 368,
       "strong_nonlocality_exact_rank_mod_1000003": 255,
       "strong_nonlocality_exact_rank_mod_1000033": 255
     }
   },
   "ppt_bound_entangled_state": {
-    "dimension": 40,
+    "rank": 40,
+    "ambient_dimension": 64,
     "exact_trace": "1",
     "exact_idempotent_projector": true,
     "invariant_under_TA": true,
     "invariant_under_TB": true,
     "invariant_under_TC": true
   },
-  "lean4_certification": {
+  "higher_dimensional_bounds": [
+    {
+      "d": 4,
+      "one_block_shell": 24,
+      "block_tiled": 24,
+      "recursive_F_d": 24
+    },
+    {
+      "d": 8,
+      "one_block_shell": 472,
+      "block_tiled": 192,
+      "recursive_F_d": 192
+    },
+    {
+      "d": 16,
+      "one_block_shell": 4056,
+      "block_tiled": 1536,
+      "recursive_F_d": 576
+    },
+    {
+      "d": 33,
+      "one_block_shell": 35897,
+      "block_tiled": 15457,
+      "recursive_F_d": 7777
+    },
+    {
+      "d": 64,
+      "one_block_shell": 262104,
+      "block_tiled": 98304,
+      "recursive_F_d": 13824
+    }
+  ],
+  "lean4_source_metadata": {
     "toolchain": "leanprover/lean4:v4.33.1",
     "modulus_p": 23,
     "cross_check_modulus_q": 65537,
@@ -134,10 +199,11 @@
     "certs_B_CA": 83,
     "certs_C_AB": 83,
     "total_mod23_certs": 248,
-    "axioms": [
+    "expected_axioms": [
       "propext",
       "Classical.choice",
       "Quot.sound"
-    ]
+    ],
+    "scope_note": "Lean 4 certifies existential existence of 24 nonzero, pairwise orthogonal product vectors in (C^4)^3 with no complex biproduct extension across any cut. Minimality and corollaries are established separately."
   }
 }

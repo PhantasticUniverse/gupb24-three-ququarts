@@ -28,13 +28,21 @@ def fmt_vec(v: list[int]) -> str:
     return "(" + ", ".join(items) + ")"
 
 
+def fmt_signed_int(val_str: str) -> str:
+    n = int(val_str)
+    if n < 0:
+        return f"\\textminus {abs(n):,}"
+    return f"{n:,}"
+
+
 def render_tex() -> str:
     witness = json.loads(WITNESS_PATH.read_text(encoding="utf-8"))
     metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
     A, B, C = witness["A"], witness["B"], witness["C"]
     bp = metrics["bipartitions"]
     lg = metrics["local_orthogonality_graphs"]
-    lc = metrics["lean4_certification"]
+    lc = metrics["lean4_source_metadata"]
+    hd = metrics["higher_dimensional_bounds"]
 
     lines: list[str] = [
         "% Auto-generated from data/gupb24_witness.json and data/summary_metrics.json.",
@@ -45,7 +53,8 @@ def render_tex() -> str:
         f"\\newcommand{{\\GupbPrev}}{{{metrics['previous_best_cardinality']}}}",
         f"\\newcommand{{\\GesDim}}{{{metrics['complement_ges_dimension']}}}",
         f"\\newcommand{{\\PrevGesDim}}{{{metrics['previous_higher_dim_padding_offset']}}}",
-        f"\\newcommand{{\\MaxAbsEntry}}{{{metrics['max_abs_entry']}}}",
+        f"\\newcommand{{\\MaxAbsLocalEntry}}{{{metrics['max_abs_local_entry']}}}",
+        f"\\newcommand{{\\MaxAbsTensorEntry}}{{{metrics['max_abs_tensor_entry']}}}",
         f"\\newcommand{{\\EdgesPerParty}}{{{lg['A']['edges']}}}",
         f"\\newcommand{{\\TotalPairs}}{{{metrics['pairwise_pairs']}}}",
         f"\\newcommand{{\\TotalMaxHyps}}{{{bp['A|BC']['maximal_hyperplanes'] + bp['B|CA']['maximal_hyperplanes'] + bp['C|AB']['maximal_hyperplanes']:,}}}",
@@ -86,6 +95,31 @@ def render_tex() -> str:
             f"{cm['maximal_hyperplanes']} & {dist_str} & "
             f"{cm['max_hyperplane_size']} & {n_lean} & "
             f"{cm['strong_nonlocality_exact_rank_mod_1000003']} \\\\"
+        )
+        lines.append(row)
+    lines.append("}")
+    lines.append("")
+
+    # Table 3 rows: degree-8 basis certificates for Corollary 4
+    lines.append("\\newcommand{\\DegEightTableRows}{%")
+    for key, label, _party, _n_lean in cut_defs:
+        cm = bp[key]
+        res_str = ", ".join(str(r) for r in cm["degree8_residues_mod_6"])
+        det_fmt = fmt_signed_int(cm["degree8_basis_det"])
+        row = (
+            f"  {label} & $\\{{{res_str}\\}}$ & "
+            f"{det_fmt} & {cm['degree8_basis_det_mod_101']} \\\\"
+        )
+        lines.append(row)
+    lines.append("}")
+    lines.append("")
+
+    # Table 4 rows: higher-dimensional equal-dimension upper bounds
+    lines.append("\\newcommand{\\HigherDimTableRows}{%")
+    for item in hd:
+        row = (
+            f"  {item['d']} & {item['one_block_shell']:,} & "
+            f"{item['block_tiled']:,} & {item['recursive_F_d']:,} \\\\"
         )
         lines.append(row)
     lines.append("}")

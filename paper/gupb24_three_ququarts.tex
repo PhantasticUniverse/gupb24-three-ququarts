@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=0.92in]{geometry}
+\usepackage[margin=0.88in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -25,14 +25,14 @@
 \input{generated_tables.tex}
 
 \title{\textbf{A Minimum-Cardinality Three-Ququart\\ Genuinely Unextendible Product Basis}}
-\author{Xavier Butler\thanks{Independent researcher. Email: \texttt{xjbutler@gmail.com}. Computational exploration, algebraic witness construction, and Lean~4 formalization were conducted with AI assistance; all mathematical claims, exact integer certificates, and machine-checked Lean~4 proofs were verified independently.}}
+\author{Xavier Butler\thanks{Independent researcher. Email: \texttt{xjbutler@gmail.com}. Computational exploration, algebraic witness construction, and Lean~4 formalization were conducted with AI assistance; all exact integer certificates and the Lean~4 existence proof were verified independently.}}
 \date{December 22, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-An unextendible product basis (UPB) is an incomplete set of mutually orthogonal product states whose orthogonal complement contains no product state. A genuinely unextendible product basis (GUPB) strengthens this requirement so that no biproduct state across any bipartition is orthogonal to every basis vector. Demianowicz~(2022) and Shi et al.~(2023) established the lower bound $G_{\min}(4,3) \ge \lceil(3 \cdot 4^2 - 1)/2\rceil = 24$ for three ququarts in $(\mathbb{C}^4)^{\otimes 3}$, and Demianowicz~(2026) asked whether this bound is attained. Following the recent three-qutrit minimum-cardinality construction of Shi, Bai, Zhang, Zhao, and Li~(2026), the smallest previously known three-ququart GUPB had cardinality $51$. Here I resolve Demianowicz's question affirmatively by constructing an explicit \GupbCard-state GUPB in $(\mathbb{Z}^4)^{\otimes 3} \subset (\mathbb{C}^4)^{\otimes 3}$ with every integer coordinate in $\{-6,\dots,6\}$, proving $G_{\min}(4,3) = \GupbCard$. The construction uses an isoclinic four-plane geometry on one party paired with non-isoclinic planes on the other two, combined with an anti-extendible $K_6$ edge-orientation flip across four cross-cell blocks. Every condition is certified in exact integer arithmetic and formally machine-checked in Lean~4 using only standard logical axioms. Three corollaries follow immediately: an explicit \GesDim-dimensional real positive-partial-transpose (PPT) bound-entangled state across every bipartition, strong quantum nonlocality without entanglement across all three cuts, and explicit real-entry GUPBs of cardinality $d_A d_B d_C - \GesDim$ in every tripartite system with $4 \le d_A \le d_B \le d_C$.
+An unextendible product basis (UPB) is an incomplete set of mutually orthogonal product states whose orthogonal complement contains no product state. A genuinely unextendible product basis (GUPB) strengthens this requirement so that no biproduct state across any bipartition is orthogonal to every basis vector. Demianowicz~(2022) and Shi et al.~(2023) established the lower bound $G_{\min}(4,3) \ge \lceil(3 \cdot 4^2 - 1)/2\rceil = 24$ for three ququarts in $(\mathbb{C}^4)^{\otimes 3}$, and Demianowicz~(2026) left the size-$24$ case open in Section~IV.B.2. From the three-qutrit minimum-cardinality construction of Shi, Bai, Zhang, Zhao, and Li~(2026), Eq.~(4), shell padding gives a three-ququart GUPB of cardinality $51$. Here I resolve the three-ququart minimum-cardinality problem affirmatively. I construct an explicit \GupbCard-state GUPB in $(\mathbb{Z}^4)^{\otimes 3} \subset (\mathbb{C}^4)^{\otimes 3}$ whose local factors lie in $\{-6,\dots,6\}^4$ (with maximum full tensor entry $\MaxAbsTensorEntry$), proving $G_{\min}(4,3) = \GupbCard$. The construction pairs an isoclinic four-plane geometry on one party with non-isoclinic planes on the other two, combined with a relative-shift orientation flip across four cross-cell $K_6$ blocks. Lean~4 formally certifies existence of the \GupbCard-state complex GUPB across all three bipartitions using only standard logical axioms. Minimality and all applications are proved separately with exact arithmetic checks. Three corollaries follow: a rank-\GesDim\ real positive-partial-transpose (PPT) bound-entangled state on $(\mathbb{C}^4)^{\otimes 3}$, strong quantum nonlocality without entanglement across all three cuts (with a short structural proof on the degree-$8$ vertices), and subcubic bounds $G_{\min}(4^r,3) \le 24^r$ and $G_{\min}(d,3) = O(d^{\log_4 24}) = O(d^{2.292482\ldots})$.
 \end{abstract}
 
 \section{Introduction}
@@ -43,18 +43,24 @@ Demianowicz and Augusiak~\cite{DemianowiczAugusiak2018} introduced genuinely une
 \begin{equation}\label{eq:lower}
   G_{\min}(d, N) \;\ge\; \left\lceil \frac{N d^{N-1} - 1}{N - 1} \right\rceil.
 \end{equation}
-For three qutrits ($d=3, N=3$), Eq.~\eqref{eq:lower} gives $G_{\min}(3,3) \ge 13$. Demianowicz~\cite{Demianowicz2026} proved via forbidden induced subgraphs that size $13$ is impossible, raising the threshold to $14$. Shortly thereafter, Shi, Bai, Zhang, Zhao, and Li~\cite{Shi2026} constructed an explicit $14$-state GUPB in $(\mathbb{C}^3)^{\otimes 3}$, establishing $G_{\min}(3,3) = 14$. Concurrent work by Li~\cite{Li2026} also constructed GUPB families from maximum distance separable (MDS) codes in higher local dimensions, starting at cardinality $34{,}607$ in $(\mathbb{C}^{33})^{\otimes 3}$.
+For three ququarts ($d=4, N=3$), Eq.~\eqref{eq:lower} specializes directly via a short degree count. Fix any state $i$ of an $m$-state GUPB in $(\mathbb{C}^4)^{\otimes 3}$, and let $d_X(i)$ count the other states whose local factor on party $X$ is orthogonal to $x_i$. The remaining $m - d_X(i)$ joint two-ququart vectors $w_j$ with $\langle x_i, x_j \rangle \ne 0$ must span $\mathbb{C}^{16}$; otherwise a nonzero $w$ orthogonal to their span would make $x_i \otimes w$ a biproduct extension across $X\mid YZ$. Hence $d_X(i) \le m - 16$. Since every other state is orthogonal to state~$i$ in at least one party,
+\[
+  m - 1 \;\le\; d_A(i) + d_B(i) + d_C(i) \;\le\; 3(m - 16),
+\]
+which forces $m \ge \lceil 47/2 \rceil = \GupbLower$. At $m = 24$, each vertex has one unit of slack in the unrounded bound, so an edge-disjoint decomposition assigns local degrees $\{7,8,8\}$ in some order to every vertex. Because the rounded bound does not saturate the unrounded inequality $47/2$, regularity obstructions for exact saturation do not apply.
 
-For three ququarts ($d=4, N=3$), Eq.~\eqref{eq:lower} gives $G_{\min}(4,3) \ge \lceil 47/2 \rceil = \GupbLower$. In Section~IV.B.2 of Ref.~\cite{Demianowicz2026}, Demianowicz studied candidate $24$-vertex local orthogonality graphs, noting that vertex degrees must lie in $\{7,8\}$ and eliminating disconnected $8$-regular graphs. Meanwhile, embedding the three-qutrit GUPB of Ref.~\cite{Shi2026} into $(\mathbb{C}^4)^{\otimes 3}$ and padding the orthogonal shell yields a three-ququart GUPB of size $4^3 - \PrevGesDim = \GupbPrev$. Whether the theoretical lower bound $\GupbLower$ can actually be attained remained open.
+For three qutrits ($d=3, N=3$), Eq.~\eqref{eq:lower} gives $G_{\min}(3,3) \ge 13$. Demianowicz~\cite{Demianowicz2026} proved via forbidden induced subgraphs that size $13$ is impossible, raising the threshold to $14$. Shortly thereafter, Shi, Bai, Zhang, Zhao, and Li~\cite{Shi2026} constructed an explicit $14$-state GUPB in $(\mathbb{C}^3)^{\otimes 3}$, establishing $G_{\min}(3,3) = 14$. Concurrent work by Li~\cite{Li2026} constructed GUPB families from maximum distance separable (MDS) codes in higher local dimensions, starting at cardinality $34{,}607$ in $(\mathbb{C}^{33})^{\otimes 3}$.
+
+In Section~IV.B.2 of Ref.~\cite{Demianowicz2026}, Demianowicz analyzed candidate $24$-vertex local orthogonality graphs for three ququarts, noting that vertex degrees lie in $\{7,8\}$ and eliminating disconnected $8$-regular graphs while leaving existence unresolved. Meanwhile, embedding the three-qutrit GUPB of Ref.~\cite[Eq.~(4)]{Shi2026} into $(\mathbb{C}^4)^{\otimes 3}$ with computational-basis shell padding yields a three-ququart GUPB of size $4^3 - \PrevGesDim = \GupbPrev$.
 
 \begin{theorem}\label{thm:main}
-There exists an explicit set of \GupbCard\ mutually orthogonal nonzero real integer product vectors $\{a_i \otimes b_i \otimes c_i\}_{i=0}^{23} \subset (\mathbb{Z}^4)^{\otimes 3} \subset (\mathbb{C}^4)^{\otimes 3}$, with every entry in $\{-6,\dots,6\}$, that is unextendible across all three bipartitions $A\mid BC$, $B\mid CA$, and $C\mid AB$. Combined with Eq.~\eqref{eq:lower}, the exact minimum cardinality of a three-ququart GUPB is
+There exists an explicit set of \GupbCard\ mutually orthogonal nonzero real integer product vectors $\{a_i \otimes b_i \otimes c_i\}_{i=0}^{23} \subset (\mathbb{Z}^4)^{\otimes 3} \subset (\mathbb{C}^4)^{\otimes 3}$ that is unextendible across $A\mid BC$, $B\mid CA$, and $C\mid AB$. Its local factors satisfy $\max_{i,k}\{|a_{i,k}|, |b_{i,k}|, |c_{i,k}|\} = \MaxAbsLocalEntry$, while its $64$-component integer tensors reach maximum absolute coordinate $\MaxAbsTensorEntry$ at state~$23$. Combined with Eq.~\eqref{eq:lower}, the exact minimum cardinality of a three-ququart GUPB is
 \[
   G_{\min}(4,3) = \GupbCard.
 \]
 \end{theorem}
 
-Section~\ref{sec:geometry} explains the four-plane isoclinic geometry behind the witness. Section~\ref{sec:witness} presents the full \GupbCard-vector integer table. Section~\ref{sec:verification} details both the exact algebraic verification and the Lean~4 kernel proof. Section~\ref{sec:applications} derives the three quantum-information corollaries, and Section~\ref{sec:outlook} concludes with open problems.
+Section~\ref{sec:geometry} explains the four-plane isoclinic geometry behind the witness. Section~\ref{sec:witness} presents the full \GupbCard-vector integer table. Section~\ref{sec:verification} details the exact integer verification and the Lean~4 existence proof. Section~\ref{sec:applications} establishes the three quantum-information corollaries, and Section~\ref{sec:outlook} concludes with open problems.
 
 \section{Geometric Construction}\label{sec:geometry}
 
@@ -75,24 +81,40 @@ In each party, the $24$ local vectors lie on four two-dimensional planes $P_0, P
 \end{small}
 Whenever two states belong to different pairs, their plane indices are orthogonal in exactly one party. These inter-pair plane orthogonalities cover $216$ edges of $K_{24}$ with zero overlaps. The remaining $60$ edges decompose into four vertex-disjoint copies of $K_6$, one per cross-cell pair.
 
-\subsection{Anti-Extendible Orientation Flip and Isoclinic Symmetry}
+\subsection{Relative-Shift Orientation Flip and Isoclinic Symmetry}
 
-Inside each six-state pair, three states lie in a cell $(p_A, p_B, p_C)$ and three lie in the partner cell $(p_A \oplus 2, p_B \oplus 2, p_C \oplus 2)$. Every valid $K_6$ edge partition assigns five edges to each party, forming an orthogonal pair inside each $3$-element cell plus three cross-edges between the two cells. A cyclic Latin-square choice of cross-edges leaves each pair extendible by four Shifts-type product states~\cite{DiVincenzo2003}.
+Inside each six-state pair, three states lie in a left cell $(p_A, p_B, p_C)$ and three lie in the partner right cell $(p_A \oplus 2, p_B \oplus 2, p_C \oplus 2)$. Distinct local rays in a two-plane permit at most one orthogonal edge inside each three-element cell per party. Moreover, the inner-product pairing between partner planes $P_0, P_2$ (and $P_1, P_3$) is nonsingular here, so each ray in one plane has at most one orthogonal partner in the other, bounding each party's cross-edges to a matching of size at most three. Covering all $15$ edges of $K_6$ therefore forces every party to attain $1 + 1 + 3 = 5$ edges per pair.
 
-To eliminate all $16$ Shifts extendibility states across the four pairs, each $K_6$ block is assigned the anti-extendible edge decomposition $(C_1, T_3, T_3)$:
+Label the left cell $0,1,2$ and the right cell $0,1,2$ (shifting local indices $3,4,5$ by $-3$). Keeping the fixed within-cell edges $(0,1)$ on $A$, $(1,2)$ on $B$, and $(0,2)$ on $C$ on the left (and $(0,1)$ on $A$, $(0,2)$ on $B$, $(1,2)$ on $C$ on the right), the three cross-matchings form a Latin square. Both the comparison shift triple $(0, +1, -1)$ and the displayed shift triple $(0, -1, +1)$ from left to right modulo~$3$ are cyclic Latin squares, differing by their orientation relative to the fixed triangles. Let a triple $(r,s,t)$ denote the candidate product state taking its $A$, $B$, and $C$ factors from rows $r,s,t$ of a single cell. Every state outside the block is already covered by inter-pair plane orthogonality. Comparing partner-cell hits across the two orientations gives:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  Source cell & Product $(r,s,t)$ & Own-cell hits & Partner hits $(0,+1,-1)$ & Partner hits $(0,-1,+1)$ \\
+  \midrule
+  Left  & $012$ & $120$ & $021$ & $000$ \\
+  Left  & $120$ & $012$ & $102$ & $111$ \\
+  Right & $021$ & $102$ & $012$ & $000$ \\
+  Right & $102$ & $021$ & $120$ & $111$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Under the comparison shifts $(0,+1,-1)$, each of these four candidates hits all three partner rows, producing $4 \times 4 = 16$ product extensions in any realization of the plane pattern. Under the displayed shifts $(0,-1,+1)$, each candidate hits only one partner row; direct evaluation against Table~\ref{tab:witness} confirms that all $16$ candidates are orthogonal to exactly $22$ of the $24$ states.
+
+In unshifted local labels $\{0,\dots,5\}$, the displayed shifts yield the $K_6$ edge decomposition $(C_1, T_3, T_3)$ on all four pairs:
 \begin{itemize}
   \item Party $A$ receives a $4$-cycle plus one disjoint cross-edge ($C_1$): $(0,1),(3,4),(0,3),(1,4),(2,5)$.
   \item Party $B$ receives a five-edge path ($T_3$): $(1,2),(3,5),(1,3),(2,4),(0,5)$.
   \item Party $C$ receives a complementary five-edge path ($T_3$): $(0,2),(4,5),(0,4),(1,5),(2,3)$.
 \end{itemize}
-Here local labels $\{0,1,2\}$ and $\{3,4,5\}$ index the two partner cells inside each six-state block. Realizing the $4$-cycle $(0,1),(3,4),(0,3),(1,4)$ between two generic two-planes $P_0$ and $P_2$ forces the vectors onto the unique principal-angle basis of $(P_0, P_2)$, creating a collision when two pairs share $P_0$ and $P_2$. Choosing the four planes on Party~$A$ to be \emph{isoclinic},
+On Party~$A$, normalizing the two orthogonal pairs $\{0,1\} \subset P_0$ and $\{3,4\} \subset P_2$ yields orthonormal frames whose cross-Gram matrix becomes diagonal after swapping the second frame's order. When two planes have distinct principal angles (distinct singular values of the cross-Gram matrix), the singular lines are fixed up to signs and permutation, causing a ray collision whenever two pairs share $(P_0, P_2)$. Choosing the four planes on Party~$A$ to be \emph{isoclinic} (equal principal angles $\pi/4, \pi/4$),
 \[
 \begin{aligned}
   P_0 &= \operatorname{span}(e_0, e_1), & P_1 &= \operatorname{span}(e_2, e_3), \\
   P_2 &= \operatorname{span}(e_0+e_2, e_1+e_3), & P_3 &= \operatorname{span}(-e_0+e_2, -e_1+e_3),
 \end{aligned}
 \]
-makes every orthonormal basis of $P_0$ a principal basis of $(P_0, P_2)$. Distinct integer slopes then realize $C_1$ across all four pairs without repeating any projective line. Meanwhile, Parties~$B$ and~$C$ use the non-isoclinic pair
+makes the cross-Gram matrix proportional to an orthogonal matrix, permitting arbitrary orthonormal rotations within $P_0$ so that distinct integer slopes realize $C_1$ across all four pairs with zero repeated rays. Meanwhile, Parties~$B$ and~$C$ use the non-isoclinic pair
 \[
   Q_2 = \operatorname{span}(e_0+e_2, e_1+2e_3),\qquad
   Q_3 = \operatorname{span}(-e_0+e_2, -2e_1+e_3)
@@ -102,18 +124,18 @@ alongside $Q_0 = P_0$ and $Q_1 = P_1$, cleanly realizing the generic path $T_3$ 
 \begin{figure}[t]
   \centering
   \resizebox{\textwidth}{!}{\input{fig1_orthogonality_anatomy.tex}}
-  \caption{Structural anatomy of the \GupbCard-state three-ququart GUPB. (a)~Edge-disjoint decomposition of $K_{24}$ into $G_A$ (blue), $G_B$ (orange), and $G_C$ (teal), showing the four inter-pair plane blocks and the four diagonal $K_6$ pairs ($92$ edges per party, zero overlaps). (b)~Cardinality distribution of all \TotalMaxHyps\ inclusion-maximal hyperplanes across $A\mid BC$, $B\mid CA$, and $C\mid AB$ on a logarithmic count scale; every hyperplane contains at most $8$ vectors, leaving at least $16$ states in the complement.}
+  \caption{Structural anatomy of the \GupbCard-state three-ququart GUPB. (a)~Edge-disjoint decomposition of $K_{24}$ into $G_A$ (blue), $G_B$ (orange), and $G_C$ (teal), showing the four inter-pair plane blocks and the four diagonal $K_6$ pairs ($92$ edges per party, zero overlaps). (b)~Cardinality distribution of all \TotalMaxHyps\ inclusion-maximal hyperplanes $M$ across $A\mid BC$, $B\mid CA$, and $C\mid AB$ on a logarithmic count scale; every hyperplane has $|M| \le 8$, leaving at least $16$ states in the complement.}
   \label{fig:anatomy}
 \end{figure}
 
 \section{The Exact Integer Witness}\label{sec:witness}
 
-Table~\ref{tab:witness} gives the complete \GupbCard-state witness $\{a_i \otimes b_i \otimes c_i\}_{i=0}^{23} \subset (\mathbb{Z}^4)^{\otimes 3}$. All $72$ local vectors are nonzero, have integer coordinates in $\{-6,\dots,6\}$, and define $24$ pairwise distinct projective lines in each local space $\mathbb{C}^4$.
+Table~\ref{tab:witness} lists the complete \GupbCard-state witness $\{a_i \otimes b_i \otimes c_i\}_{i=0}^{23} \subset (\mathbb{Z}^4)^{\otimes 3}$. All $72$ local factors are nonzero, satisfy $\max_{i,k}\{|a_{i,k}|,|b_{i,k}|,|c_{i,k}|\} = \MaxAbsLocalEntry$, and define $24$ pairwise distinct projective lines in each local space $\mathbb{C}^4$.
 
 \Needspace*{22\baselineskip}
 \begin{table}[t]
   \centering
-  \caption{Explicit \GupbCard-state three-ququart GUPB in $(\mathbb{Z}^4)^{\otimes 3}$ with $\max |x| = \MaxAbsEntry$. Horizontal gaps separate the eight three-state cells.}
+  \caption{Explicit \GupbCard-state three-ququart GUPB in $(\mathbb{Z}^4)^{\otimes 3}$ with local coordinates in $\{-6,\dots,6\}$ (maximum full tensor entry $\MaxAbsTensorEntry$ at state~$23$). Horizontal gaps separate the eight three-state cells.}
   \label{tab:witness}
   \footnotesize
   \setlength{\tabcolsep}{3.5pt}
@@ -131,12 +153,12 @@ Table~\ref{tab:witness} gives the complete \GupbCard-state witness $\{a_i \otime
 
 \subsection{Bipartition Unextendibility Criterion}
 
-Consider the bipartition $A\mid BC$; the cyclic cuts $B\mid CA$ and $C\mid AB$ are analogous. A nonzero biproduct vector $u \otimes w \in \mathbb{C}^4 \otimes (\mathbb{C}^4 \otimes \mathbb{C}^4)$ is orthogonal to all $24$ basis vectors if and only if for every index $i$, either $\langle u, a_i \rangle = 0$ or $\langle w, b_i \otimes c_i \rangle = 0$. Let $Z(u) = \{i : \langle u, a_i \rangle = 0\}$. Because $u \ne 0$, the vectors $\{a_i : i \in Z(u)\}$ lie in a proper subspace of $\mathbb{C}^4$ of dimension at most $3$.
+Consider the bipartition $A\mid BC$; the cyclic cuts $B\mid CA$ and $C\mid AB$ are analogous. A nonzero biproduct vector $u \otimes w \in \mathbb{C}^4 \otimes (\mathbb{C}^4 \otimes \mathbb{C}^4)$ (allowing arbitrary entangled $w$) is orthogonal to all $24$ basis vectors if and only if for every index $i$, either $\langle u, a_i \rangle = 0$ or $\langle w, b_i \otimes c_i \rangle = 0$. Let $Z(u) = \{i : \langle u, a_i \rangle = 0\}$. Because $u \ne 0$, the vectors $\{a_i : i \in Z(u)\}$ span a proper subspace of $\mathbb{C}^4$ of dimension at most $3$.
 
 \begin{lemma}[Hyperplane-cover sufficiency]\label{lem:cover}
 Suppose that $\{a_i\}_{i=0}^{23}$ spans $\mathbb{C}^4$ and that there exists a finite family $\mathcal{P}$ of $16$-element subsets of $\{0,\dots,23\}$ satisfying two properties:
 \begin{enumerate}
-  \item For every non-coplanar triple $(i_1, i_2, i_3)$ of vectors in $A$, its integer $4$D cross product $n = a_{i_1} \times_4 a_{i_2} \times_4 a_{i_3} \ne 0$ satisfies $\langle n, a_x \rangle \ne 0$ for all $x \in P$, for at least one $P \in \mathcal{P}$.
+  \item For every linearly independent triple $(i_1, i_2, i_3)$ of vectors in $A$, its integer $4$D cross product $n = a_{i_1} \times_4 a_{i_2} \times_4 a_{i_3} \ne 0$ satisfies $\langle n, a_x \rangle \ne 0$ for all $x \in P$, for at least one $P \in \mathcal{P}$.
   \item For every $P \in \mathcal{P}$, the $16 \times 16$ integer matrix $M_P$ with rows $\{b_x \otimes c_x : x \in P\}$ has $\det(M_P) \ne 0$.
 \end{enumerate}
 Then no nonzero biproduct vector $u \otimes w$ is orthogonal to all $24$ states across $A\mid BC$.
@@ -146,13 +168,13 @@ Then no nonzero biproduct vector $u \otimes w$ is orthogonal to all $24$ states 
 Fix any nonzero $u \in \mathbb{C}^4$ and $w \in \mathbb{C}^{16}$ orthogonal to every $a_i \otimes (b_i \otimes c_i)$. Choose a maximal linearly independent subset $S \subseteq \{a_i : i \in Z(u)\}$; since $u \ne 0$, $|S| \le 3$. Because $\{a_i\}_{i=0}^{23}$ spans $\mathbb{C}^4$, $S$ extends to three linearly independent vectors $\{a_{i_1}, a_{i_2}, a_{i_3}\}$. Their integer $4$D cross product $n = a_{i_1} \times_4 a_{i_2} \times_4 a_{i_3}$ is nonzero and orthogonal to all three vectors, hence orthogonal to every $a_i$ with $i \in Z(u)$. By property~(1), some $P \in \mathcal{P}$ satisfies $\langle n, a_x \rangle \ne 0$ for all $x \in P$, so $P \cap Z(u) = \emptyset$. Therefore $\langle u, a_x \rangle \ne 0$ for all $x \in P$, forcing $\langle w, b_x \otimes c_x \rangle = 0$ for all $x \in P$. Since $\det(M_P) \ne 0$ over $\mathbb{Z}$, $M_P$ is invertible over $\mathbb{C}$, yielding $w = 0$, a contradiction.
 \end{proof}
 
-\subsection{Exact Integer and Pure-Kernel Lean~4 Certification}
+\subsection{Exact Integer Verification and Lean~4 Existence Proof}
 
-Table~\ref{tab:summary} summarizes the exhaustive exact verification across all three bipartitions. Across all $\binom{24}{3} = 2{,}024$ unordered triples per party, exactly $80$ triples are coplanar ($n = 0$ in $\mathbb{Z}^4$) and $1{,}944$ are non-coplanar, generating \TotalMaxHyps\ distinct inclusion-maximal hyperplanes $M$ in total. Every maximal hyperplane $M$ has cardinality $|M| \le 8$, leaving at least $16$ vectors in its complement.
+Table~\ref{tab:summary} summarizes the exhaustive exact verification across all three bipartitions. Across all $\binom{24}{3} = 2{,}024$ increasing index triples $0 \le i_1 < i_2 < i_3 < 24$ per party, exactly $80$ triples are linearly dependent ($n = 0$ in $\mathbb{Z}^4$) and $1{,}944$ are linearly independent, generating \TotalMaxHyps\ distinct rank-$3$ flats (inclusion-maximal hyperplanes $M$) in total. Every maximal hyperplane $M$ satisfies $|M| \le 8$, leaving at least $16$ vectors in its complement.
 
 \begin{table}[t]
   \centering
-  \caption{Exact algebraic and Lean~4 verification metrics across all three bipartitions. In every cut, all $24$ local rays are distinct, the local orthogonality graph is connected with degree sequence $[7^8, 8^{16}]$, and every mandatory size-$8$ hyperplane complement is invertible modulo $\LeanPrimeP$.}
+  \caption{Exact algebraic and Lean~4 verification metrics across all three bipartitions. In every cut, all $24$ local rays are distinct, the local orthogonality graph is connected with degree sequence $[7^8, 8^{16}]$, and all $16$ compulsory size-$8$ hyperplane complements are invertible modulo $\LeanPrimeP$.}
   \label{tab:summary}
   \small
   \setlength{\tabcolsep}{4.8pt}
@@ -165,72 +187,110 @@ Table~\ref{tab:summary} summarizes the exhaustive exact verification across all 
   \end{tabular}
 \end{table}
 
-Two independent exact checks certify Theorem~\ref{thm:main}:
+Two exact verification routes certify existence at cardinality $24$:
 \begin{enumerate}
-  \item \textbf{Exact Bareiss and symbolic verification over $\mathbb{Z}$:} Every inclusion-maximal hyperplane is covered by explicit $16 \times 16$ integer submatrices whose determinants are verified nonzero by fraction-free Bareiss elimination and cross-checked symbolically in SymPy.
-  \item \textbf{Pure-kernel Lean~4 formalization:} Using greedy set cover, all \TotalMaxHyps\ maximal hyperplanes compress to just \TotalLeanCerts\ certified $16$-element subsets ($82$ for $A\mid BC$, $83$ for $B\mid CA$, and $83$ for $C\mid AB$). Remarkably, every single one of these \TotalLeanCerts\ matrices is invertible modulo the single prime $p = \LeanPrimeP$. For each subset $P$, an explicit mod-\LeanPrimeP\ right-inverse matrix $N_P$ is verified inside the Lean~4 kernel by definitional reduction ($M_P N_P \equiv I_{16} \pmod{\LeanPrimeP}$), which implies $\det(M_P) \not\equiv 0 \pmod{\LeanPrimeP}$, hence $\det(M_P) \ne 0$ in $\mathbb{Z}$ and $\mathbb{C}$. Likewise, all $2{,}024$ triples per cut are verified by kernel reduction: coplanar triples check $n = 0$ in $\mathbb{Z}^4$, and non-coplanar triples check $\langle n, a_x \rangle \not\equiv 0 \pmod{\LeanPrimeQ}$ for all $x \in P$, implying $\langle n, a_x \rangle \ne 0$ in $\mathbb{Z}$.
+  \item \textbf{Exact Bareiss and symbolic verification over $\mathbb{Z}$:} Every inclusion-maximal hyperplane $M$ is covered by explicit $16 \times 16$ integer submatrices whose determinants are verified nonzero by fraction-free Bareiss elimination and cross-checked symbolically in SymPy.
+  \item \textbf{Lean~4 existence proof:} Selecting covering subsets explicitly for invertibility modulo the single prime $p = \LeanPrimeP$ compresses all \TotalMaxHyps\ maximal hyperplanes into \TotalLeanCerts\ certified $16$-element subsets ($82$ for $A\mid BC$, $83$ for $B\mid CA$, and $83$ for $C\mid AB$). Notably, all $48$ compulsory size-$8$ hyperplane complements ($16$ per cut) are invertible modulo $\LeanPrimeP$. For each certified subset $P$, an explicit mod-\LeanPrimeP\ right-inverse matrix $N_P$ is verified inside the Lean~4 kernel by definitional reduction ($M_P N_P \equiv I_{16} \pmod{\LeanPrimeP}$), implying $\det(M_P) \not\equiv 0 \pmod{\LeanPrimeP}$ and hence $\det(M_P) \ne 0$ in $\mathbb{Z}$ and $\mathbb{C}$. Likewise, all $2{,}024$ increasing index triples per cut are verified by kernel reduction: linearly dependent triples check $n = 0$ in $\mathbb{Z}^4$, while linearly independent triples check $\langle n, a_x \rangle \not\equiv 0 \pmod{\LeanPrimeQ}$ for all $x \in P$, implying $\langle n, a_x \rangle \ne 0$ in $\mathbb{Z}$.
 \end{enumerate}
 
-The formal proof compiles cleanly in Lean~4 (\texttt{v4.33.1} with Mathlib) with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms, depending strictly on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. It passes the independent kernel checker \texttt{leanchecker}.
+The Lean~4 proof (\texttt{v4.33.1} with Mathlib) proves the existential theorem that there exist $24$ nonzero, pairwise orthogonal product vectors in $(\mathbb{C}^4)^{\otimes 3}$ with no complex biproduct extension across $A\mid BC$, $B\mid CA$, or $C\mid AB$. It compiles with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms, depending strictly on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, and passes a kernel replay via \texttt{leanchecker}. Minimality (Eq.~\eqref{eq:lower}) and the applications in Section~\ref{sec:applications} are proved separately with exact arithmetic verification.
 
 \section{Quantum Information Applications}\label{sec:applications}
 
-Following the framework of Refs.~\cite{Bennett1999,Shi2022,LiWang2023,Shi2026}, Theorem~\ref{thm:main} immediately yields three quantum-information results.
+Following Refs.~\cite{Bennett1999,DiVincenzo2003,Shi2022,LiWang2023,Shi2026}, Theorem~\ref{thm:main} yields three immediate quantum-information corollaries.
 
-\begin{corollary}[Real PPT bound-entangled state]\label{cor:ppt}
+\begin{corollary}[Rank-\GesDim\ real PPT bound-entangled state]\label{cor:ppt}
 Let $|\hat{\psi}_i\rangle = |a_i \otimes b_i \otimes c_i\rangle / \|a_i \otimes b_i \otimes c_i\|_2$ for $i \in \{0,\dots,23\}$. The normalized projector onto the orthogonal complement,
 \[
   \rho = \frac{1}{\GesDim}\left(I_{64} - \sum_{i=0}^{23} |\hat{\psi}_i\rangle\langle\hat{\psi}_i|\right),
 \]
-is a rank-\GesDim\ density matrix with exact rational entries satisfying $\rho^{T_A} = \rho^{T_B} = \rho^{T_C} = \rho \succeq 0$. Because its range is a \GesDim-dimensional genuinely entangled subspace, $\rho$ is genuinely multipartite entangled yet PPT bound entangled across every bipartition.
+is a rank-\GesDim\ density matrix on the $64$-dimensional space $(\mathbb{C}^4)^{\otimes 3}$ with exact rational entries satisfying $\rho^{T_A} = \rho^{T_B} = \rho^{T_C} = \rho \succeq 0$. Consequently, $\rho$ is genuinely multipartite entangled yet PPT bound entangled across every bipartition.
 \end{corollary}
 
 \begin{proof}
-Because every $|\hat{\psi}_i\rangle$ is a real product vector, each rank-$1$ projector $|\hat{\psi}_i\rangle\langle\hat{\psi}_i| = |\hat{a}_i\rangle\langle\hat{a}_i| \otimes |\hat{b}_i\rangle\langle\hat{b}_i| \otimes |\hat{c}_i\rangle\langle\hat{c}_i|$ is a tensor product of real symmetric matrices and is therefore invariant under partial transposition on any subsystem. Hence $\rho^{T_X} = \rho \succeq 0$ for each $X \in \{A,B,C\}$. Exact rational arithmetic directly confirms $\operatorname{Tr}(\rho) = 1$, $(40\rho)^2 = 40\rho$, and $\rho^{T_X} = \rho$. By Theorem~\ref{thm:main}, $\operatorname{range}(\rho)$ contains no biproduct vector, so $\rho$ is entangled across every bipartition while remaining PPT across all cuts.
+Because every $|\hat{\psi}_i\rangle$ is a real product vector, each rank-$1$ projector $|\hat{\psi}_i\rangle\langle\hat{\psi}_i| = |\hat{a}_i\rangle\langle\hat{a}_i| \otimes |\hat{b}_i\rangle\langle\hat{b}_i| \otimes |\hat{c}_i\rangle\langle\hat{c}_i|$ is a tensor product of real symmetric matrices and is invariant under partial transposition on any subsystem. Thus $\rho^{T_X} = \rho \succeq 0$ for each $X \in \{A,B,C\}$, ruling out pure-entanglement distillation across each fixed bipartition. Exact rational arithmetic confirms $\operatorname{Tr}(\rho) = 1$, $(40\rho)^2 = 40\rho$, and $\rho^{T_X} = \rho$. In any convex decomposition $\rho = \sum_\alpha p_\alpha |\phi_\alpha\rangle\langle\phi_\alpha|$ with $p_\alpha > 0$, testing against vectors in $\ker(\rho)$ shows $\langle v | \phi_\alpha \rangle = 0$ term by term, so every $|\phi_\alpha\rangle$ lies in $\operatorname{range}(\rho)$. A biseparable decomposition, even one mixing bipartitions, would therefore require a biproduct vector in $\operatorname{range}(\rho)$, contradicting Theorem~\ref{thm:main}.
 \end{proof}
 
 \begin{corollary}[Strong quantum nonlocality without entanglement]\label{cor:nonlocal}
-The \GupbCard-state GUPB of Table~\ref{tab:witness} exhibits strong quantum nonlocality without entanglement: across every bipartition $A\mid BC$, $B\mid CA$, and $C\mid AB$, every orthogonality-preserving measurement on the joint two-ququart subsystem is trivial.
+The \GupbCard-state GUPB of Table~\ref{tab:witness} exhibits strong quantum nonlocality without entanglement: across every bipartition $A\mid BC$, $B\mid CA$, and $C\mid AB$, every orthogonality-preserving positive operator-valued measure (POVM) on either side of the cut is trivial.
 \end{corollary}
 
 \begin{proof}
-By the operator-span criterion of Li and Wang~\cite{LiWang2023} as applied in Refs.~\cite{Shi2022,Shi2026}, for each party $X \in \{A,B,C\}$ with complementary pair $YZ$ and pair vectors $w_i^{(X)} = u_i^{(Y)} \otimes u_i^{(Z)} \in \mathbb{Z}^{16}$, let
-\[
-  J_X = \bigl\{(i,j) : i \ne j,\; \langle u_i^{(X)}, u_j^{(X)} \rangle \ne 0,\; \langle w_i^{(X)}, w_j^{(X)} \rangle = 0\bigr\}
-\]
-and $L_{YZ} = \operatorname{span}\{|w_i^{(X)}\rangle\langle w_j^{(X)}| : (i,j) \in J_X\}$. Every generator is traceless, so $\dim L_{YZ} \le 16^2 - 1 = 255$. If $\dim L_{YZ} = 255$, then every orthogonality-preserving positive operator-valued measure (POVM) element $E_m$ on $YZ$ is Hilbert--Schmidt orthogonal to all traceless operators and hence proportional to $I_{16}$.
+Fix a cut $X\mid YZ$, and let $S_X$ be the $16$ vertices of degree~$8$ in $G_X$. For any $i \in S_X$, exactly $16$ indices $j$ (including $j=i$) satisfy $\langle x_j, x_i \rangle \ne 0$. By unextendibility across $X\mid YZ$, those $16$ joint vectors $w_j \in \mathbb{C}^{16}$ span $\mathbb{C}^{16}$ and hence form a basis. The $15$ vectors with $j \ne i$ are orthogonal to $w_i$ by product orthogonality, so they span $w_i^\perp$. Any orthogonality-preserving Hermitian POVM effect $E$ on $YZ$ satisfies $\langle w_j, E w_i \rangle = 0$ for all $15$ such indices, forcing $E w_i = \lambda_i w_i$.
 
-For this witness, $|J_A| = |J_B| = |J_C| = \StrongNonlocPairs$. Exact Gaussian elimination over two independent finite fields $\mathbb{F}_{1000003}$ and $\mathbb{F}_{1000033}$ certifies $\operatorname{rank}_{\mathbb{F}_p}(L_{YZ}) = 255$ on all three cuts. Because finite-field rank lower-bounds rank over $\mathbb{C}$, it follows that $\dim_{\mathbb{C}} L_{YZ} = 255$ for every bipartition, proving strong quantum nonlocality without any floating-point approximation. Triviality on all three joint pairs also forces every single-party orthogonality-preserving measurement on $A$, $B$, or $C$ to be trivial, since any nontrivial POVM $\{E_m\}$ on $A$ lifts to a nontrivial POVM $\{E_m \otimes I_B\}$ on $AB$ (and analogously for $B$ and $C$).
+Because $E$ is Hermitian, eigenvectors with nonzero overlap must share the same eigenvalue. Table~\ref{tab:deg8} certifies via exact integer Bareiss determinants (and reductions modulo~$101$) that $\{w_i : i \in S_X\}$ is a basis of $\mathbb{C}^{16}$ on each cut, and direct exact verification confirms that the nonzero-overlap graph on $\{w_i : i \in S_X\}$ is connected on all three cuts. Hence every $E$ acts by a single scalar on a basis of $\mathbb{C}^{16}$ and is proportional to $I_{16}$. For the singleton side, any nontrivial orthogonality-preserving POVM $\{E_m\}$ on $A$ lifts to a nontrivial orthogonality-preserving POVM $\{E_m \otimes I_B\}$ on $AB$, contradicting joint-side triviality (and cyclically for $B$ and $C$). Independently, exact finite-field Gaussian elimination over $\mathbb{F}_{1000003}$ and $\mathbb{F}_{1000033}$ also directly certifies $\dim_{\mathbb{C}} L_{YZ} = 255 = 16^2 - 1$ for the $\StrongNonlocPairs$-generator operator spaces of Refs.~\cite{Shi2022,LiWang2023,Shi2026}.
 \end{proof}
 
-\begin{corollary}[Improved upper bounds in higher tripartite dimensions]\label{cor:higher}
-For all local dimensions $4 \le d_A \le d_B \le d_C$, the Hilbert space $\mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B} \otimes \mathbb{C}^{d_C}$ admits an explicit real-entry GUPB of cardinality
-\[
-  |\widetilde{\mathcal{G}}| = d_A d_B d_C - \GesDim,
-\]
-whose orthogonal complement is a \GesDim-dimensional genuinely entangled subspace.
+\begin{table}[t]
+  \centering
+  \caption{Short basis certificates for Corollary~\ref{cor:nonlocal}. For each cut $X\mid YZ$, $S_X$ consists of the $16$ degree-$8$ vertices of $G_X$ (listed by residue class modulo~$6$). Taking rows in increasing index order with cyclic tensor order, the determinant of $\{w_i : i \in S_X\}$ is nonzero over $\mathbb{Z}$ and modulo~$101$, and the nonzero-overlap graph on $S_X$ is connected.}
+  \label{tab:deg8}
+  \small
+  \setlength{\tabcolsep}{7pt}
+  \begin{tabular}{@{}lcrr@{}}
+    \toprule
+    Cut & Residues of $S_X \pmod{6}$ & Exact integer determinant & Mod~$101$ \\
+    \midrule
+    \DegEightTableRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{corollary}[Subcubic and block-tiled bounds in higher tripartite dimensions]\label{cor:higher}
+Using the \GupbCard-state seed of Theorem~\ref{thm:main}, tripartite GUPBs exist with the following cardinalities:
+\begin{enumerate}
+  \item For every positive integer $r$, $G_{\min}(4^r, 3) \le 24^r$.
+  \item For every equal local dimension $d \ge 4$, defining $F(d) = d^3$ for $d \in \{1,2,3\}$ and $F(d) = 24 F(\lfloor d/4 \rfloor) + d^3 - (4\lfloor d/4 \rfloor)^3$ for $d \ge 4$, there exists an explicit real-entry GUPB of size $F(d)$, yielding the subcubic asymptotic bound
+  \[
+    G_{\min}(d, 3) \;\le\; F(d) \;=\; O\!\left(d^{\log_4 24}\right) \;=\; O\!\left(d^{2.292482\ldots}\right).
+  \]
+  \item For arbitrary unequal local dimensions $d_A, d_B, d_C \ge 4$, block-tiling yields an explicit real-entry GUPB of cardinality
+  \[
+    d_A d_B d_C - \GesDim \prod_{X \in \{A,B,C\}} \left\lfloor \frac{d_X}{4} \right\rfloor.
+  \]
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
-Following the shell-embedding argument of Ref.~\cite[Eq.~(4)]{Shi2026}, embed the \GupbCard-state witness of Theorem~\ref{thm:main} into $U = U_A \otimes U_B \otimes U_C$ with $U_X = \operatorname{span}\{|0\rangle,|1\rangle,|2\rangle,|3\rangle\} \subset \mathbb{C}^{d_X}$. Adjoin the $d_A d_B d_C - 64$ computational-basis product states $|p,q,r\rangle$ with $\max\{p,q,r\} \ge 4$. The resulting orthogonal product set has cardinality $24 + (d_A d_B d_C - 64) = d_A d_B d_C - 40$, and its orthogonal complement is precisely the embedded \GesDim-dimensional GES of the three-ququart GUPB. Since local embeddings preserve biproduct structure across every bipartition, no biproduct vector lies in the orthogonal complement.
+By DiVincenzo et al.~\cite[Theorem~8]{DiVincenzo2003}, the tensor product of two bipartite UPBs is again a bipartite UPB. Applying this across each fixed bipartition $X\mid YZ$ while grouping subsystems by party shows that the tensor product of two tripartite GUPBs (or of a tripartite GUPB with a complete orthogonal product basis) is again a tripartite GUPB. Explicitly, if $u_{XX'} \otimes w_{YZ,Y'Z'}$ is orthogonal to $\{x_i \otimes x'_j \otimes w_i \otimes w'_j\}$, contracting the first copy against $x_i$ and $w_i$ gives a pair of vectors on the second copy whose product vanishes for all $j$; unextendibility of the second family forces at least one contracted vector to vanish for each $i$, so choosing nonzero primed slices of $u$ and $w$ yields a biproduct extension of the first family, a contradiction.
+
+Iterating tensor powers of Theorem~\ref{thm:main} yields $G_{\min}(4^r,3) \le 24^r$. For arbitrary $d \ge 4$ with $q = \lfloor d/4 \rfloor$, tensoring the $24$-state seed with the size-$F(q)$ family on $(\mathbb{C}^q)^{\otimes 3}$ fills a $(4q)^3$ core, and adjoining the $d^3 - (4q)^3$ computational-basis product states outside the core yields a GUPB of size $F(d)$. Since $0 \le d - 4q \le 3$, each shell satisfies $d^3 - (4q)^3 \le 9 d^2$. At recursion depth $j$, the subproblem dimension is at most $d / 4^j$, contributing at most $24^j \cdot 9 (d/4^j)^2 = 9 d^2 (3/2)^j$. Summing to $k = \lfloor \log_4 d \rfloor$ and adding the terminal cost at most $27 \cdot 24^k$ gives $F(d) = O(24^{\log_4 d}) = O(d^{\log_4 24})$.
+
+For unequal dimensions $d_A, d_B, d_C \ge 4$, partition each $\mathbb{C}^{d_X}$ into $\lfloor d_X/4 \rfloor$ orthogonal four-dimensional blocks plus a remainder subspace. Placing one copy of Theorem~\ref{thm:main} in every $4 \times 4 \times 4$ product block and filling all remaining sectors with computational-basis products produces an orthogonal product set of size $d_A d_B d_C - 40 \prod_X \lfloor d_X/4 \rfloor$. Any nonzero global biproduct vector has a nonzero projection into at least one product sector, where the projected vector still factors across the cut, contradicting local unextendibility.
 \end{proof}
 
-Corollary~\ref{cor:higher} reduces the previous general tripartite upper bound $d_A d_B d_C - \PrevGesDim$ of Ref.~\cite{Shi2026} by $27$ states for all $d_A, d_B, d_C \ge 4$, more than tripling the dimension of the associated genuinely entangled subspace from $13$ to $40$.
+Table~\ref{tab:higher} compares the one-block shell count $d^3 - 40$, the block-tiled bound, and the recursive bound $F(d)$ across representative equal dimensions. Note that at $d=33$, Li's MDS construction~\cite{Li2026} gives cardinality $34{,}607$, which improves on the one-block shell count $35{,}897$, whereas the recursive construction reduces $d=33$ to $7{,}777$. Similarly, applying the same tensor-product recursion to the $14$-state three-qutrit seed of Ref.~\cite{Shi2026} yields $O(d^{\log_3 14}) = O(d^{2.402174\ldots})$, so the $24$-state seed strictly improves the asymptotic exponent to $\log_4 24 \approx 2.292482$. These higher-dimensional bounds establish GUPB existence; strong quantum nonlocality need not persist under shell padding or block tiling.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of explicit tripartite GUPB upper bounds in $(\mathbb{C}^d)^{\otimes 3}$ obtained from the $24$-state three-ququart seed via one-block shell padding ($d^3 - 40$), $4 \times 4 \times 4$ block tiling, and the recursive tensor-product construction $F(d)$ of Corollary~\ref{cor:higher}.}
+  \label{tab:higher}
+  \small
+  \setlength{\tabcolsep}{9pt}
+  \begin{tabular}{@{}rrrr@{}}
+    \toprule
+    Local dimension $d$ & One-block shell & Block-tiled & Recursive $F(d)$ \\
+    \midrule
+    \HigherDimTableRows
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \section{Discussion and Open Questions}\label{sec:outlook}
 
-Determining $G_{\min}(4,3) = 24$ resolves the second smallest tripartite local dimension right on the theoretical lower bound of Eq.~\eqref{eq:lower}, contrasting with the three-qutrit case where $G_{\min}(3,3) = 14$ strictly exceeds $\lceil 26/2 \rceil = 13$. Two natural questions arise for future work:
+Determining $G_{\min}(4,3) = 24$ settles the second smallest tripartite local dimension right on the rounded lower bound of Eq.~\eqref{eq:lower}, contrasting with three qutrits where $G_{\min}(3,3) = 14$ strictly exceeds $\lceil 26/2 \rceil = 13$. Two natural questions remain open:
 \begin{enumerate}
-  \item Does the isoclinic-plane plus anti-extendible $K_6$-flip architecture generalize to higher even dimensions $d = 2k$, where $\mathbb{R}^{2k}$ again admits pairs of isoclinic $k$-planes, to approach the bound $G_{\min}(2k, 3) \ge \lceil (12k^2 - 1)/2 \rceil$?
+  \item Does the isoclinic-plane plus orientation-flipped $K_6$ architecture generalize to higher even dimensions $d = 2k$, where $\mathbb{R}^{2k}$ again admits pairs of isoclinic $k$-planes, to approach the bound $G_{\min}(2k, 3) \ge \lceil (12k^2 - 1)/2 \rceil$ and further lower the asymptotic exponent toward $2$?
   \item What are the exact minimum cardinalities for the next open cases, notably three ququints, where $G_{\min}(5,3) \ge 37$, and four qutrits, where $G_{\min}(3,4) \ge 36$?
 \end{enumerate}
 
-\section*{Data and Code Availability}
+\section*{Acknowledgments and Code Availability}
 
-All exact integer witness data, independent verification scripts, and the self-contained Lean~4 formal proof are distributed with this manuscript under the MIT license.
+I thank an independent automated referee for thorough independent verification of version~1.0 and for suggesting both the short degree-$8$ structural proof of Corollary~\ref{cor:nonlocal} and the recursive tensor-product bound of Corollary~\ref{cor:higher}. All exact integer witness data, independent verification scripts, and the self-contained Lean~4 proof are distributed with this manuscript under the MIT license.
 
-{\raggedright
+{\small\raggedright
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
 
 \bibitem{Bennett1999}
 C.~H.~Bennett, D.~P.~DiVincenzo, T.~Mor, P.~W.~Shor, J.~A.~Smolin, and B.~M.~Terhal,
@@ -241,7 +301,8 @@ arXiv:quant-ph/9808030.
 \bibitem{DiVincenzo2003}
 D.~P.~DiVincenzo, T.~Mor, P.~W.~Shor, J.~A.~Smolin, and B.~M.~Terhal,
 ``Unextendible product bases, uncompletable product bases and bound entanglement,''
-\textit{Commun.\ Math.\ Phys.}\ \textbf{238}, 379--410 (2003).
+\textit{Commun.\ Math.\ Phys.}\ \textbf{238}, 379--410 (2003),
+doi:10.1007/s00220-003-0877-6, arXiv:quant-ph/9908070.
 
 \bibitem{DemianowiczAugusiak2018}
 M.~Demianowicz and R.~Augusiak,

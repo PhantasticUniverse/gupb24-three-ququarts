@@ -26,7 +26,7 @@ import zipfile
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CHECKSUMS_PATH = REPO_ROOT / "CHECKSUMS.sha256"
-DIST_ZIP = REPO_ROOT / "dist" / "gupb24-three-ququarts-v1.0.zip"
+DIST_ZIP = REPO_ROOT / "dist" / "gupb24-three-ququarts-v1.1.zip"
 ARCHIVE_PREFIX = "gupb24-three-ququarts"
 
 # Explicit closed canonical manifest (alphabetical order inside each group)
