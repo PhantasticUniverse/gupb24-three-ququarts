@@ -34,3 +34,4 @@ All references in `paper/gupb24_three_ququarts.tex` were verified against primar
 9. F. Shi, G. Bai, X. Zhang, Q. Zhao, and G. Chiribella, *Unextendible product bases from orthogonality graphs*, Phys. Rev. Research **5**, 033144 (2023).
 10. F. Shi, G. Bai, X. Zhang, Q. Zhao, and L. Li, *A Minimum-Cardinality Genuinely Unextendible Product Basis in Three Qutrits*, arXiv:2608.12785 (2026).
 11. F. Shi, M.-S. Li, M. Hu, L. Chen, M.-H. Yung, Y.-L. Wang, and X. Zhang, *Strongly nonlocal unextendible product bases do exist*, Quantum **6**, 619 (2022).
+12. M. Millañanco (`@tangodelta217`), *Prove the existence and minimality of a 24-state GUPB for three ququarts*, `https://github.com/tangodelta217/three-ququart-gupb` and Lean 4 proof linked in `lefttosolve2/open-math-agents#277206`, fork commit `ff0ca06352cfbeebdd75ae702557c975200e6cea` (December 13, 2026) — first public 24-state three-ququart GUPB construction and Lean 4 minimality proof.

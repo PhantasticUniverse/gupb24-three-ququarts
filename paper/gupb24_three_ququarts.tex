@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=0.88in]{geometry}
+\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -14,7 +14,7 @@
 \usepackage{textcomp}
 \usepackage[
   hidelinks,
-  pdftitle={A Minimum-Cardinality Three-Ququart Genuinely Unextendible Product Basis},
+  pdftitle={An Isoclinic Four-Plane Construction of a Minimum-Cardinality Three-Ququart Genuinely Unextendible Product Basis},
   pdfauthor={Xavier Butler}
 ]{hyperref}
 
@@ -24,7 +24,7 @@
 
 \input{generated_tables.tex}
 
-\title{\textbf{A Minimum-Cardinality Three-Ququart\\ Genuinely Unextendible Product Basis}}
+\title{\textbf{An Isoclinic Four-Plane Construction of a\\ Minimum-Cardinality Three-Ququart\\ Genuinely Unextendible Product Basis}}
 \author{Xavier Butler\thanks{Independent researcher. Email: \texttt{xjbutler@gmail.com}. Computational exploration, algebraic witness construction, and Lean~4 formalization were conducted with AI assistance; all exact integer certificates and the Lean~4 existence proof were verified independently.}}
 \date{December 22, 2026}
 
@@ -32,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-An unextendible product basis (UPB) is an incomplete set of mutually orthogonal product states whose orthogonal complement contains no product state. A genuinely unextendible product basis (GUPB) strengthens this requirement so that no biproduct state across any bipartition is orthogonal to every basis vector. Demianowicz~(2022) and Shi et al.~(2023) established the lower bound $G_{\min}(4,3) \ge \lceil(3 \cdot 4^2 - 1)/2\rceil = 24$ for three ququarts in $(\mathbb{C}^4)^{\otimes 3}$, and Demianowicz~(2026) left the size-$24$ case open in Section~IV.B.2. From the three-qutrit minimum-cardinality construction of Shi, Bai, Zhang, Zhao, and Li~(2026), Eq.~(4), shell padding gives a three-ququart GUPB of cardinality $51$. Here I resolve the three-ququart minimum-cardinality problem affirmatively. I construct an explicit \GupbCard-state GUPB in $(\mathbb{Z}^4)^{\otimes 3} \subset (\mathbb{C}^4)^{\otimes 3}$ whose local factors lie in $\{-6,\dots,6\}^4$ (with maximum full tensor entry $\MaxAbsTensorEntry$), proving $G_{\min}(4,3) = \GupbCard$. The construction pairs an isoclinic four-plane geometry on one party with non-isoclinic planes on the other two, combined with a relative-shift orientation flip across four cross-cell $K_6$ blocks. Lean~4 formally certifies existence of the \GupbCard-state complex GUPB across all three bipartitions using only standard logical axioms. Minimality and all applications are proved separately with exact arithmetic checks. Three corollaries follow: a rank-\GesDim\ real positive-partial-transpose (PPT) bound-entangled state on $(\mathbb{C}^4)^{\otimes 3}$, strong quantum nonlocality without entanglement across all three cuts (with a short structural proof on the degree-$8$ vertices), and subcubic bounds $G_{\min}(4^r,3) \le 24^r$ and $G_{\min}(d,3) = O(d^{\log_4 24}) = O(d^{2.292482\ldots})$.
+An unextendible product basis (UPB) is an incomplete set of mutually orthogonal product states whose orthogonal complement contains no product state. A genuinely unextendible product basis (GUPB) strengthens this requirement so that no biproduct state across any bipartition is orthogonal to every basis vector. Demianowicz~(2022) and Shi et al.~(2023) established the lower bound $G_{\min}(4,3) \ge \lceil(3 \cdot 4^2 - 1)/2\rceil = 24$ for three ququarts in $(\mathbb{C}^4)^{\otimes 3}$, and Demianowicz~(2026) left the size-$24$ case open in Section~IV.B.2; the first public Lean-4-verified $24$-state construction and minimality proof was recently posted by Milla\~nanco~(December 13, 2026). Here I present an independent geometric construction of a \GupbCard-state GUPB in $(\mathbb{Z}^4)^{\otimes 3} \subset (\mathbb{C}^4)^{\otimes 3}$ whose local factors have $24$ distinct projective lines on every party and integer coordinates in $\{-6,\dots,6\}$ (maximum full tensor entry $\MaxAbsTensorEntry$), yielding symmetric edge-disjoint connected local orthogonality graphs ($92$ edges per party, degree sequence $[7^8, 8^{16}]$). The construction pairs an isoclinic four-plane geometry on one party with non-isoclinic planes on the other two, combined with a relative-shift orientation flip across four cross-cell $K_6$ blocks. Lean~4 formally certifies existence of the \GupbCard-state complex GUPB across all three bipartitions using only standard logical axioms; minimality and applications are proved separately with exact arithmetic checks. Three corollaries follow: a rank-\GesDim\ real positive-partial-transpose (PPT) bound-entangled state on $(\mathbb{C}^4)^{\otimes 3}$, strong quantum nonlocality without entanglement across all three cuts (with a short structural proof on the degree-$8$ vertices), and subcubic bounds $G_{\min}(4^r,3) \le 24^r$ and $G_{\min}(d,3) = O(d^{\log_4 24}) = O(d^{2.292482\ldots})$.
 \end{abstract}
 
 \section{Introduction}
@@ -51,7 +51,9 @@ which forces $m \ge \lceil 47/2 \rceil = \GupbLower$. At $m = 24$, each vertex h
 
 For three qutrits ($d=3, N=3$), Eq.~\eqref{eq:lower} gives $G_{\min}(3,3) \ge 13$. Demianowicz~\cite{Demianowicz2026} proved via forbidden induced subgraphs that size $13$ is impossible, raising the threshold to $14$. Shortly thereafter, Shi, Bai, Zhang, Zhao, and Li~\cite{Shi2026} constructed an explicit $14$-state GUPB in $(\mathbb{C}^3)^{\otimes 3}$, establishing $G_{\min}(3,3) = 14$. Concurrent work by Li~\cite{Li2026} constructed GUPB families from maximum distance separable (MDS) codes in higher local dimensions, starting at cardinality $34{,}607$ in $(\mathbb{C}^{33})^{\otimes 3}$.
 
-In Section~IV.B.2 of Ref.~\cite{Demianowicz2026}, Demianowicz analyzed candidate $24$-vertex local orthogonality graphs for three ququarts, noting that vertex degrees lie in $\{7,8\}$ and eliminating disconnected $8$-regular graphs while leaving existence unresolved. Meanwhile, embedding the three-qutrit GUPB of Ref.~\cite[Eq.~(4)]{Shi2026} into $(\mathbb{C}^4)^{\otimes 3}$ with computational-basis shell padding yields a three-ququart GUPB of size $4^3 - \PrevGesDim = \GupbPrev$.
+In Section~IV.B.2 of Ref.~\cite{Demianowicz2026}, Demianowicz analyzed candidate $24$-vertex local orthogonality graphs for three ququarts, noting that vertex degrees lie in $\{7,8\}$ and eliminating disconnected $8$-regular graphs while leaving existence unresolved. Embedding the three-qutrit GUPB of Ref.~\cite[Eq.~(4)]{Shi2026} into $(\mathbb{C}^4)^{\otimes 3}$ with computational-basis shell padding gives a three-ququart GUPB of size $4^3 - \PrevGesDim = \GupbPrev$. Very recently, Mariano Milla\~nanco~\cite{Millananco2026} posted the first public Lean-4-verified $24$-state three-ququart GUPB and minimality proof (December~13, 2026), using integer local factors up to magnitude~$12$, edge counts $(96,96,84)$, and $12$ repeated-pair local rays on Party~$B$.
+
+In this note I give an independent, structurally distinct geometric construction of a \GupbCard-state three-ququart GUPB that has $24$ pairwise distinct local rays on every party, symmetric connected local orthogonality graphs ($92$ edges per party), and local coordinates bounded by~$6$, together with its quantum-information applications (rank-\GesDim\ real PPT bound entanglement, strong quantum nonlocality without entanglement, and subcubic higher-dimensional bounds).
 
 \begin{theorem}\label{thm:main}
 There exists an explicit set of \GupbCard\ mutually orthogonal nonzero real integer product vectors $\{a_i \otimes b_i \otimes c_i\}_{i=0}^{23} \subset (\mathbb{Z}^4)^{\otimes 3} \subset (\mathbb{C}^4)^{\otimes 3}$ that is unextendible across $A\mid BC$, $B\mid CA$, and $C\mid AB$. Its local factors satisfy $\max_{i,k}\{|a_{i,k}|, |b_{i,k}|, |c_{i,k}|\} = \MaxAbsLocalEntry$, while its $64$-component integer tensors reach maximum absolute coordinate $\MaxAbsTensorEntry$ at state~$23$. Combined with Eq.~\eqref{eq:lower}, the exact minimum cardinality of a three-ququart GUPB is
@@ -352,6 +354,11 @@ arXiv:2608.09504 (2026).
 F.~Shi, G.~Bai, X.~Zhang, Q.~Zhao, and L.~Li,
 ``A Minimum-Cardinality Genuinely Unextendible Product Basis in Three Qutrits,''
 arXiv:2608.12785 (2026).
+
+\bibitem{Millananco2026}
+M.~Milla\~nanco (\texttt{@tangodelta217}),
+``Prove the existence and minimality of a 24-state GUPB for three ququarts,''
+\texttt{https://github.com/tangodelta217/three-ququart-gupb} and Lean~4 proof linked in \texttt{lefttosolve2/open-math-agents\#277206}, fork commit \texttt{ff0ca06352cfbeebdd75ae702557c975200e6cea} (December 13, 2026).
 
 \end{thebibliography}
 }
